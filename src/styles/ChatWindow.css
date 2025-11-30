@@ -1,0 +1,61 @@
+.chat-window {
+  height: calc(100vh - 80px); /* adjust based on navbar height */
+  width: 100%;
+  padding: 0;
+  margin: 0;
+}
+
+/* ChatWindow.css */
+.chat-table-wrapper {
+  margin-top: -140px;
+  margin-bottom:-100px;
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding-top: 0;  /* ⬅ remove top padding */
+  margin-top: 0;   /* ⬅ remove top margin */
+}
+
+
+/* Proper row alignment */
+.message-row {
+  width: 100%;
+  display: flex;
+  padding: 4px 12px;
+}
+
+/* Bubble wrapper */
+.chat-message-bubble {
+  max-width: 75%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid #d0d7e2;
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+/* User message bubble */
+.user-msg {
+  background: #0d6efd !important;
+  border-color: #0049c7;
+  color: white;
+  margin-left: auto;        /* pushes it right */
+  max-width: 70%;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+/* Assistant message bubble (full-width clean block) */
+.assistant-msg {
+  background: #ffffff !important;
+  border-color: #dfe3ec;
+  max-width: 100%;
+}
+
+/* Inner text content */
+.chat-message-content {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}

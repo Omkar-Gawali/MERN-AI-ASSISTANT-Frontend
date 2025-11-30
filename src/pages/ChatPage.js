@@ -10,11 +10,11 @@ export default function ChatPage() {
   return (
     <div className="container-fluid p-2">
       <div className="row">
-        <div className="col-md-3">
+        <div className="col-md-3 p-2">
           <ChatSidebar onSelectChat={(c) => setSelectedChat(c)} />
         </div>
 
-        <div className="col-md-9">
+        <div className="col-md-9 border p-2">
           {selectedChat ? (
             <ChatWindow chat={selectedChat} />
           ) : (

@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useRef } from "react";
 import axios from "axios";
 import { authHeader } from "../utils/auth";
+import "../styles/ChatWindow.css";
 
 const API = process.env.REACT_APP_API_URL;
 
@@ -65,7 +66,7 @@ export default function ChatWindow({ chat }) {
 
     let text = msg.replace(/\r\n/g, "\n").trim();
 
-    // ❌ Remove === or --- underline headings
+    // Remove === or --- underline headings
     text = text.replace(/^=+$/gm, "");
     text = text.replace(/^-+$/gm, "");
 
@@ -103,14 +104,15 @@ export default function ChatWindow({ chat }) {
             .join("") +
           "</tbody>";
 
+        // ⬇️ key changes here
         return `
-          <div class="table-responsive my-3">
-            <table class="table table-bordered table-striped table-hover">
-              ${thead}
-              ${tbody}
-            </table>
-          </div>
-        `;
+  <div class="table-responsive chat-table-wrapper">
+    <table class="table table-bordered table-striped table-hover mb-0">
+      ${thead}
+      ${tbody}
+    </table>
+  </div>
+`;
       }
     );
 
@@ -145,33 +147,39 @@ export default function ChatWindow({ chat }) {
     // ---------- LINE BREAKS ----------
     text = text.replace(/\n/g, "<br/>");
 
+    // 🔧 Remove extra <br/> right before a table block (this was causing the big gap)
+    text = text.replace(/(<br\/>\s*)+(?=<div class="table-responsive">)/g, "");
+
     return text;
   };
 
   return (
-    <div className="d-flex flex-column" style={{ height: "70vh" }}>
+    <div
+      className="d-flex flex-column chat-window"
+      style={{ height: "calc(100vh - 64px)", margin: 0, padding: 0 }}
+    >
+      {/* Messages area */}
       <div
-        className="border rounded p-3 mb-3 bg-white"
-        style={{ overflowY: "auto", flex: 1 }}
+        className="chat-messages"
+        style={{ flex: 1, overflowY: "auto", margin: 0, padding: 0 }}
       >
         {messages.map((m, i) => (
           <div
             key={i}
-            className={`mb-3 d-flex ${
+            className={`d-flex ${
               m.role === "user"
                 ? "justify-content-end"
                 : "justify-content-start"
             }`}
+            style={{ marginBottom: 6 }}
           >
             <div
-              className={`p-3 rounded shadow-sm ${
-                m.role === "user"
-                  ? "bg-primary text-white"
-                  : "bg-light text-dark"
+              className={`chat-message-bubble ${
+                m.role === "user" ? "user-msg" : "assistant-msg"
               }`}
-              style={{ maxWidth: "80%", whiteSpace: "pre-wrap" }}
             >
               <div
+                className="chat-message-content"
                 dangerouslySetInnerHTML={{
                   __html: formatMessage(m.content),
                 }}
@@ -179,16 +187,18 @@ export default function ChatWindow({ chat }) {
             </div>
           </div>
         ))}
-        <div ref={scrollRef}></div>
+
+        <div ref={scrollRef} />
       </div>
 
-      <div className="input-group">
+      {/* Input bar */}
+      <div className="input-group p-2" style={{ marginTop: 0 }}>
         <input
-          className="form-control"
+          className="form-control p-2"
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="Type your message..."
-          onKeyDown={(e) => e.key === "Enter" && send()}
+          onKeyDown={(e) => e.key === "Enter" && !e.shiftKey && send()}
         />
         <button className="btn btn-primary" onClick={send} disabled={sending}>
           {sending ? "Sending..." : "Send"}
