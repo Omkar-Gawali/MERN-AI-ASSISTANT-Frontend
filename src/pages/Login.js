@@ -50,11 +50,14 @@ export default function Login() {
         }
 
         .login-wrapper {
-          min-height: 100vh;
+          height: calc(100vh - 58px);  /* ✅ exact height below navbar */
+          overflow-y: auto;            /* ✅ scroll inside, not the page */
           background: #f0f2f5;
           display: flex;
           align-items: center;
           justify-content: center;
+          font-family: 'Sora', sans-serif;
+          padding: 1.5rem 1rem;
         }
 
         /* ── Branding panel ── */
@@ -318,6 +321,10 @@ export default function Login() {
 
         /* Responsive stack */
         @media (max-width: 767px) {
+          .login-wrapper {
+          align-items: flex-start;   /* ✅ ADD THIS */
+          padding: 1rem;             /* ✅ ADD THIS */
+        }
           .brand-panel {
             border-radius: 20px 20px 0 0;
             min-height: auto;

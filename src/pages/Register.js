@@ -33,15 +33,16 @@ export default function Register() {
         @import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap');
 
         .register-wrapper {
-          min-height: 100vh;
+          height: calc(100vh - 58px);  /* ✅ exact height below navbar */
+          overflow-y: auto;            /* ✅ scroll inside, not the page */
           background: #f0f2f5;
           display: flex;
           align-items: center;
           justify-content: center;
           font-family: 'Sora', sans-serif;
+          padding: 1.5rem 1rem;
         }
 
-        /* ── Branding panel ── */
         .brand-panel {
           background: linear-gradient(145deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
           border-radius: 20px 0 0 20px;
@@ -91,209 +92,120 @@ export default function Register() {
         }
 
         .brand-title {
-          font-size: 2rem;
-          font-weight: 700;
-          color: #ffffff;
-          line-height: 1.25;
+          font-size: 2rem; font-weight: 700;
+          color: #ffffff; line-height: 1.25;
           margin-bottom: 0.75rem;
         }
 
         .brand-subtitle {
           font-size: 0.9rem;
           color: rgba(255,255,255,0.55);
-          line-height: 1.7;
-          margin-bottom: 2rem;
+          line-height: 1.7; margin-bottom: 2rem;
         }
 
         .feature-item {
-          display: flex;
-          align-items: center;
-          gap: 0.65rem;
+          display: flex; align-items: center; gap: 0.65rem;
           color: rgba(255,255,255,0.75);
-          font-size: 0.85rem;
-          margin-bottom: 0.75rem;
+          font-size: 0.85rem; margin-bottom: 0.75rem;
         }
 
         .feature-icon {
-          width: 28px; height: 28px;
-          border-radius: 8px;
+          width: 28px; height: 28px; border-radius: 8px;
           background: rgba(83,130,255,0.25);
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          font-size: 0.8rem;
-          flex-shrink: 0;
+          display: flex; align-items: center; justify-content: center;
+          font-size: 0.8rem; flex-shrink: 0;
         }
 
-        /* ── Form panel ── */
         .form-panel {
           background: #ffffff;
           border-radius: 0 20px 20px 0;
           padding: 3rem 2.5rem;
-          display: flex;
-          flex-direction: column;
-          justify-content: center;
+          display: flex; flex-direction: column; justify-content: center;
           min-height: 540px;
         }
 
         .section-eyebrow {
-          font-size: 0.7rem;
-          font-weight: 600;
-          letter-spacing: 0.1em;
-          text-transform: uppercase;
-          color: #5382ff;
-          margin-bottom: 0.4rem;
+          font-size: 0.7rem; font-weight: 600;
+          letter-spacing: 0.1em; text-transform: uppercase;
+          color: #5382ff; margin-bottom: 0.4rem;
         }
 
         .form-panel h2 {
-          font-size: 1.6rem;
-          font-weight: 700;
-          color: #0f172a;
-          margin-bottom: 0.25rem;
+          font-size: 1.6rem; font-weight: 700;
+          color: #0f172a; margin-bottom: 0.25rem;
         }
 
-        .sub-text {
-          font-size: 0.85rem;
-          color: #94a3b8;
-          margin-bottom: 2rem;
-        }
+        .sub-text { font-size: 0.85rem; color: #94a3b8; margin-bottom: 2rem; }
 
         .form-label {
-          font-size: 0.78rem;
-          font-weight: 600;
-          color: #475569;
-          letter-spacing: 0.03em;
-          text-transform: uppercase;
-          margin-bottom: 0.4rem;
+          font-size: 0.78rem; font-weight: 600;
+          color: #475569; letter-spacing: 0.03em;
+          text-transform: uppercase; margin-bottom: 0.4rem;
         }
 
         .form-control {
-          font-family: 'Sora', sans-serif;
-          font-size: 0.9rem;
-          border: 1.5px solid #e2e8f0;
-          border-radius: 10px;
-          padding: 0.65rem 0.9rem;
-          background: #f8fafc;
-          color: #0f172a;
+          font-family: 'Sora', sans-serif; font-size: 0.9rem;
+          border: 1.5px solid #e2e8f0; border-radius: 10px;
+          padding: 0.65rem 0.9rem; background: #f8fafc; color: #0f172a;
           transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
         }
 
         .form-control:focus {
-          border-color: #5382ff;
-          background: #ffffff;
-          box-shadow: 0 0 0 3px rgba(83,130,255,0.12);
-          outline: none;
+          border-color: #5382ff; background: #ffffff;
+          box-shadow: 0 0 0 3px rgba(83,130,255,0.12); outline: none;
         }
 
         .form-control::placeholder { color: #cbd5e1; }
 
-        /* Password toggle group */
-        .input-group .form-control {
-          border-right: none;
-          border-radius: 10px 0 0 10px;
-        }
+        .input-group .form-control { border-right: none; border-radius: 10px 0 0 10px; }
 
         .btn-eye {
-          border: 1.5px solid #e2e8f0;
-          border-left: none;
-          border-radius: 0 10px 10px 0;
-          background: #f8fafc;
-          color: #94a3b8;
-          padding: 0 0.85rem;
-          font-size: 0.85rem;
-          transition: color 0.2s, background 0.2s;
-          cursor: pointer;
+          border: 1.5px solid #e2e8f0; border-left: none;
+          border-radius: 0 10px 10px 0; background: #f8fafc;
+          color: #94a3b8; padding: 0 0.85rem; font-size: 0.85rem;
+          transition: color 0.2s, background 0.2s; cursor: pointer;
         }
-
         .btn-eye:hover { color: #5382ff; background: #f0f4ff; }
 
         .input-group:focus-within .form-control,
-        .input-group:focus-within .btn-eye {
-          border-color: #5382ff;
-          background: #ffffff;
-          box-shadow: none;
-        }
+        .input-group:focus-within .btn-eye { border-color: #5382ff; background: #ffffff; box-shadow: none; }
+        .input-group:focus-within { box-shadow: 0 0 0 3px rgba(83,130,255,0.12); border-radius: 10px; }
 
-        .input-group:focus-within {
-          box-shadow: 0 0 0 3px rgba(83,130,255,0.12);
-          border-radius: 10px;
-        }
+        .strength-bar-track { height: 4px; border-radius: 99px; background: #e2e8f0; margin-top: 0.5rem; overflow: hidden; }
+        .strength-bar-fill  { height: 100%; border-radius: 99px; transition: width 0.3s, background 0.3s; }
+        .strength-label     { font-size: 0.72rem; margin-top: 0.3rem; }
 
-        /* Password strength bar */
-        .strength-bar-track {
-          height: 4px;
-          border-radius: 99px;
-          background: #e2e8f0;
-          margin-top: 0.5rem;
-          overflow: hidden;
-        }
-
-        .strength-bar-fill {
-          height: 100%;
-          border-radius: 99px;
-          transition: width 0.3s, background 0.3s;
-        }
-
-        .strength-label {
-          font-size: 0.72rem;
-          margin-top: 0.3rem;
-        }
-
-        /* Submit button */
         .btn-register {
-          font-family: 'Sora', sans-serif;
-          font-size: 0.9rem;
-          font-weight: 600;
+          font-family: 'Sora', sans-serif; font-size: 0.9rem; font-weight: 600;
           background: linear-gradient(135deg, #5382ff 0%, #3b5bdb 100%);
-          border: none;
-          border-radius: 10px;
-          padding: 0.72rem 1rem;
-          color: #fff;
+          border: none; border-radius: 10px; padding: 0.72rem 1rem; color: #fff;
           letter-spacing: 0.02em;
           transition: opacity 0.2s, transform 0.15s, box-shadow 0.2s;
           box-shadow: 0 4px 14px rgba(83,130,255,0.35);
         }
-
-        .btn-register:hover:not(:disabled) {
-          opacity: 0.92;
-          transform: translateY(-1px);
-          box-shadow: 0 6px 20px rgba(83,130,255,0.45);
-        }
-
+        .btn-register:hover:not(:disabled) { opacity: 0.92; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(83,130,255,0.45); }
         .btn-register:active:not(:disabled) { transform: translateY(0); }
         .btn-register:disabled { opacity: 0.65; cursor: not-allowed; }
 
-        .login-link {
-          font-size: 0.83rem;
-          color: #64748b;
-        }
-
-        .login-link a {
-          color: #5382ff;
-          font-weight: 600;
-          text-decoration: none;
-        }
-
+        .login-link { font-size: 0.83rem; color: #64748b; }
+        .login-link a { color: #5382ff; font-weight: 600; text-decoration: none; }
         .login-link a:hover { text-decoration: underline; }
 
-        .footer-note {
-          font-size: 0.72rem;
-          color: #b0bec5;
-          text-align: center;
-          margin-top: 1.5rem;
-        }
+        .footer-note { font-size: 0.72rem; color: #b0bec5; text-align: center; margin-top: 1.5rem; }
 
-        /* Responsive */
+        /* ── Mobile ── */
         @media (max-width: 767px) {
+          .register-wrapper {
+            align-items: flex-start;   /* ✅ don't force vertical center on small screens */
+            padding: 1rem;
+          }
           .brand-panel {
             border-radius: 20px 20px 0 0;
-            min-height: auto;
-            padding: 2rem 1.75rem;
+            min-height: auto; padding: 2rem 1.5rem;
           }
           .form-panel {
             border-radius: 0 0 20px 20px;
-            min-height: auto;
-            padding: 2rem 1.75rem;
+            min-height: auto; padding: 2rem 1.5rem;
           }
         }
       `}</style>
@@ -301,7 +213,7 @@ export default function Register() {
       <div className="register-wrapper">
         <div className="container" style={{ maxWidth: 860 }}>
           <div className="row g-0 shadow" style={{ borderRadius: 20 }}>
-            {/* ── Left: Branding ── */}
+            {/* Branding */}
             <div className="col-md-5 brand-panel">
               <div className="brand-badge">✦ AI Assistant</div>
               <h1 className="brand-title">
@@ -327,14 +239,13 @@ export default function Register() {
               </div>
             </div>
 
-            {/* ── Right: Form ── */}
+            {/* Form */}
             <div className="col-md-7 form-panel">
               <p className="section-eyebrow">Get started free</p>
               <h2>Create your account</h2>
               <p className="sub-text">Fill in the details below to join</p>
 
               <form onSubmit={submit} noValidate>
-                {/* Full Name */}
                 <div className="mb-3">
                   <label className="form-label">Full name</label>
                   <input
@@ -347,7 +258,6 @@ export default function Register() {
                   />
                 </div>
 
-                {/* Email */}
                 <div className="mb-3">
                   <label className="form-label">Email address</label>
                   <input
@@ -361,7 +271,6 @@ export default function Register() {
                   />
                 </div>
 
-                {/* Password */}
                 <div className="mb-4">
                   <label className="form-label">Password</label>
                   <div className="input-group">
@@ -384,54 +293,47 @@ export default function Register() {
                     </button>
                   </div>
 
-                  {/* Password strength indicator */}
                   {password.length > 0 &&
                     (() => {
                       const len = password.length;
-                      const strength =
+                      const s =
                         len < 6
                           ? {
-                              width: "25%",
-                              color: "#f87171",
+                              w: "25%",
+                              c: "#f87171",
                               label: "Too short",
-                              labelColor: "#f87171",
+                              lc: "#f87171",
                             }
                           : len < 8
                             ? {
-                                width: "50%",
-                                color: "#fb923c",
+                                w: "50%",
+                                c: "#fb923c",
                                 label: "Weak",
-                                labelColor: "#fb923c",
+                                lc: "#fb923c",
                               }
                             : len < 12
                               ? {
-                                  width: "75%",
-                                  color: "#facc15",
+                                  w: "75%",
+                                  c: "#facc15",
                                   label: "Good",
-                                  labelColor: "#ca8a04",
+                                  lc: "#ca8a04",
                                 }
                               : {
-                                  width: "100%",
-                                  color: "#4ade80",
+                                  w: "100%",
+                                  c: "#4ade80",
                                   label: "Strong",
-                                  labelColor: "#16a34a",
+                                  lc: "#16a34a",
                                 };
                       return (
                         <>
                           <div className="strength-bar-track">
                             <div
                               className="strength-bar-fill"
-                              style={{
-                                width: strength.width,
-                                background: strength.color,
-                              }}
+                              style={{ width: s.w, background: s.c }}
                             />
                           </div>
-                          <p
-                            className="strength-label"
-                            style={{ color: strength.labelColor }}
-                          >
-                            {strength.label} password
+                          <p className="strength-label" style={{ color: s.lc }}>
+                            {s.label} password
                           </p>
                         </>
                       );
@@ -462,7 +364,6 @@ export default function Register() {
                 Already have an account?{" "}
                 <Link to="/login">Sign in instead</Link>
               </p>
-
               <p className="footer-note">
                 By registering you agree to use this assistant for learning
                 purposes only.
